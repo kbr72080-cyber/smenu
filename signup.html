@@ -12,20 +12,20 @@
     <div class="grid-overlay"></div>
 
     <div class="page-wrapper">
-        <!-- BRAND -->
-        <div class="brand">
-            <div class="logo-mark">
-                <div class="logo-ring"></div>
-                <div class="logo-ring"></div>
-                <div class="logo-letter">S</div>
-            </div>
-            <div class="brand-name"><span>S</span> Executor</div>
-            <div class="brand-tagline">Arriba S Executor</div>
+        <div class="brand brand-compact">
+            <a href="products.html" class="logo-link">
+                <div class="logo-mark">
+                    <div class="logo-ring"></div>
+                    <div class="logo-ring"></div>
+                    <div class="logo-letter">S</div>
+                </div>
+                <div class="brand-name"><span>S</span> Executor</div>
+            </a>
+            <div class="brand-tagline">Secure • Fast • Reliable</div>
         </div>
 
-        <!-- SIGN UP CARD -->
         <div class="auth-card">
-            <div class="card-title">Sign Up</div>
+            <div class="card-title">Create Account</div>
 
             <div id="auth-alert" class="alert"></div>
 
@@ -39,7 +39,7 @@
                 <div class="form-group">
                     <label class="form-label" for="signup-email">Email</label>
                     <input class="form-input" type="email" id="signup-email"
-                           placeholder="user@example.com" required autocomplete="email">
+                           placeholder="you@example.com" required autocomplete="email">
                 </div>
 
                 <div class="form-group">
@@ -47,7 +47,9 @@
                     <div class="input-wrapper">
                         <input class="form-input" type="password" id="signup-password"
                                placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
-                        <button type="button" class="toggle-password" onclick="togglePassword('signup-password')">&#9679;</button>
+                        <button type="button" class="toggle-password" onclick="togglePassword('signup-password')" aria-label="Toggle password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -56,7 +58,9 @@
                     <div class="input-wrapper">
                         <input class="form-input" type="password" id="signup-confirm"
                                placeholder="Repeat password" required minlength="6" autocomplete="new-password">
-                        <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm')">&#9679;</button>
+                        <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm')" aria-label="Toggle password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -72,7 +76,7 @@
         </div>
 
         <div class="page-footer">
-            <p>&copy; 2024 S Executor &mdash; <a href="#">Terms</a> &middot; <a href="#">Privacy</a></p>
+            <p>&copy; 2026 S Executor — <a href="#">Terms</a> · <a href="#">Privacy</a></p>
         </div>
     </div>
 

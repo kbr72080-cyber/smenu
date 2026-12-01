@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S Executor — Products</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='900' fill='%237c3aed'>S</text></svg>">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="page-wrapper" style="justify-content: flex-start; padding-top: 0;">
+        <div class="dashboard-wrapper">
+            <!-- HEADER -->
+            <div class="dash-header">
+                <a href="products.html" class="dash-logo logo-link">
+                    <div class="dash-logo-mark">S</div>
+                    <div class="dash-logo-text">S Executor</div>
+                </a>
+                <div class="dash-user">
+                    <a href="dashboard.html" class="btn-ghost" style="text-decoration:none;">Profile</a>
+                    <a href="index.html" class="btn-logout" style="text-decoration:none;">Login</a>
+                </div>
+            </div>
+
+            <div class="products-hero">
+                <h1>Products</h1>
+                <p>Choose the tool that fits your needs.</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- PRODUCT 1: S MENU -->
+                <div class="product-card">
+                    <div class="product-logo">
+                        <img src="assets/logo-s.png" alt="S Menu" class="product-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-logo-fallback" style="display:none;">S</div>
+                    </div>
+                    <h2 class="product-name">S Menu</h2>
+                    <p class="product-desc">Advanced menu system with powerful features and seamless integration.</p>
+                    <div class="product-badge coming-soon">Coming Soon</div>
+                    <button class="btn btn-primary btn-buy" onclick="handleBuy('S Menu')">Buy</button>
+                </div>
+
+                <!-- PRODUCT 2: S EXECUTOR -->
+                <div class="product-card">
+                    <div class="product-logo">
+                        <div class="product-logo-fallback">S</div>
+                    </div>
+                    <h2 class="product-name">S Executor</h2>
+                    <p class="product-desc">High-performance loader and execution environment. Fast, secure and lightweight.</p>
+                    <div class="product-badge coming-soon">Coming Soon</div>
+                    <button class="btn btn-primary btn-buy" onclick="handleBuy('S Executor')">Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function handleBuy(product) {
+            toast(product + ' is coming soon. Stay tuned!', 'info');
+        }
+    </script>
+</body>
+</html>

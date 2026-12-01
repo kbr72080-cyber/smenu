@@ -11,53 +11,66 @@
     <div class="bg-animation"></div>
     <div class="grid-overlay"></div>
 
-    <div class="page-wrapper">
-        <!-- BRAND -->
-        <div class="brand">
-            <div class="logo-mark">
-                <div class="logo-ring"></div>
-                <div class="logo-ring"></div>
-                <div class="logo-letter">S</div>
-            </div>
-            <div class="brand-name"><span>S</span> Executor</div>
-            <div class="brand-tagline">Arriba S Executor</div>
-        </div>
-
-        <!-- LOGIN CARD -->
-        <div class="auth-card">
-            <div class="card-title">Log In</div>
-
-            <div id="auth-alert" class="alert"></div>
-
-            <form id="login-form" onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <label class="form-label" for="login-email">Email</label>
-                    <input class="form-input" type="email" id="login-email"
-                           placeholder="user@example.com" required autocomplete="email">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="login-password">Password</label>
-                    <div class="input-wrapper">
-                        <input class="form-input" type="password" id="login-password"
-                               placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required autocomplete="current-password">
-                        <button type="button" class="toggle-password" onclick="togglePassword('login-password')">&#9679;</button>
+    <div class="login-layout">
+        <!-- LEFT: AUTH -->
+        <div class="login-left">
+            <div class="brand brand-compact">
+                <a href="products.html" class="logo-link">
+                    <div class="logo-mark">
+                        <div class="logo-ring"></div>
+                        <div class="logo-ring"></div>
+                        <div class="logo-letter">S</div>
                     </div>
-                </div>
+                    <div class="brand-name"><span>S</span> Executor</div>
+                </a>
+                <div class="brand-tagline">Secure • Fast • Reliable</div>
+            </div>
 
-                <button type="submit" class="btn btn-primary">
-                    <span class="spinner"></span>
-                    <span class="btn-text">Log In</span>
-                </button>
-            </form>
+            <div class="auth-card">
+                <div class="card-title">Sign In</div>
 
-            <div class="divider"><span>or</span></div>
+                <div id="auth-alert" class="alert"></div>
 
-            <a href="signup.html" class="btn btn-secondary">Create Account</a>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email</label>
+                        <input class="form-input" type="email" id="login-email"
+                               placeholder="you@example.com" required autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <input class="form-input" type="password" id="login-password"
+                                   placeholder="••••••••" required autocomplete="current-password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('login-password')" aria-label="Toggle password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="spinner"></span>
+                        <span class="btn-text">Log In</span>
+                    </button>
+                </form>
+
+                <div class="divider"><span>or</span></div>
+
+                <a href="signup.html" class="btn btn-secondary">Create Account</a>
+            </div>
+
+            <div class="page-footer">
+                <p>&copy; 2026 S Executor — <a href="#">Terms</a> · <a href="#">Privacy</a></p>
+            </div>
         </div>
 
-        <div class="page-footer">
-            <p>&copy; 2024 S Executor &mdash; <a href="#">Terms</a> &middot; <a href="#">Privacy</a></p>
+        <!-- RIGHT: CHARACTER -->
+        <div class="login-right">
+            <div class="character-panel">
+                <img src="assets/character.png" alt="S Executor" class="character-img" onerror="this.style.display='none'">
+                <div class="character-glow"></div>
+            </div>
         </div>
     </div>
 
@@ -67,6 +80,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (getSupabase()) redirectIfLoggedIn();
+            else redirectIfLoggedIn();
         });
     </script>
 </body>
