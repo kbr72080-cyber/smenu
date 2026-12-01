@@ -30,9 +30,38 @@ function toast(msg, type) {
 
 function togglePassword(inputId) {
     const inp = document.getElementById(inputId);
+    if (!inp) return;
     const btn = inp.parentElement.querySelector('.toggle-password');
     inp.type = inp.type === 'password' ? 'text' : 'password';
-    btn.textContent = inp.type === 'password' ? '●' : '○';
+}
+
+// ═══ HWID TOGGLE ═══
+let hwidVisible = false;
+
+function toggleHWID() {
+    const el = document.getElementById('stat-hwid');
+    const btn = document.getElementById('hwid-toggle');
+    if (!el) return;
+
+    const real = el.getAttribute('data-hwid') || '';
+    hwidVisible = !hwidVisible;
+
+    if (hwidVisible && real) {
+        el.textContent = real;
+        el.classList.remove('masked');
+    } else {
+        el.textContent = real ? '••••••••••••••••' : 'Not bound yet';
+        el.classList.add('masked');
+    }
+
+    if (btn) {
+        const open = btn.querySelector('.eye-open');
+        const closed = btn.querySelector('.eye-closed');
+        if (open && closed) {
+            open.style.display = hwidVisible ? 'none' : 'block';
+            closed.style.display = hwidVisible ? 'block' : 'none';
+        }
+    }
 }
 
 // ═══ LOCAL CRYPTO ═══
@@ -203,7 +232,7 @@ async function redirectIfLoggedIn() {
     if (session) window.location.href = 'dashboard.html';
 }
 
-// ═══ DASHBOARD ═══
+// ═══ DASHBOARD / PROFILE ═══
 async function loadDashboard() {
     if (isLocalAuth()) {
         const session = localGetSession();
@@ -212,6 +241,9 @@ async function loadDashboard() {
 
         const emailEl = document.getElementById('dash-email');
         if (emailEl) emailEl.textContent = user.email;
+
+        const emailStat = document.getElementById('stat-email');
+        if (emailStat) emailStat.textContent = user.email;
 
         const usernameEl = document.getElementById('stat-username');
         if (usernameEl) usernameEl.textContent = user.username;
@@ -222,10 +254,18 @@ async function loadDashboard() {
         const hwidEl = document.getElementById('stat-hwid');
         const hwidStatus = document.getElementById('hwid-status');
         if (user.hwid) {
-            if (hwidEl) { hwidEl.textContent = user.hwid; hwidEl.className = 'stat-value mono'; }
+            if (hwidEl) {
+                hwidEl.setAttribute('data-hwid', user.hwid);
+                hwidEl.textContent = '••••••••••••••••';
+                hwidEl.className = 'hwid-value masked';
+            }
             if (hwidStatus) { hwidStatus.textContent = 'Bound'; hwidStatus.className = 'hwid-status bound'; }
         } else {
-            if (hwidEl) { hwidEl.textContent = 'Not bound yet'; hwidEl.className = 'stat-value mono status-inactive'; }
+            if (hwidEl) {
+                hwidEl.setAttribute('data-hwid', '');
+                hwidEl.textContent = 'Not bound yet';
+                hwidEl.className = 'hwid-value masked';
+            }
             if (hwidStatus) { hwidStatus.textContent = 'Unbound'; hwidStatus.className = 'hwid-status unbound'; }
         }
 
@@ -240,6 +280,9 @@ async function loadDashboard() {
         const emailEl = document.getElementById('dash-email');
         if (emailEl) emailEl.textContent = user.email;
 
+        const emailStat = document.getElementById('stat-email');
+        if (emailStat) emailStat.textContent = user.email;
+
         const usernameEl = document.getElementById('stat-username');
         if (usernameEl) usernameEl.textContent = username;
 
@@ -251,10 +294,18 @@ async function loadDashboard() {
         const hwidEl = document.getElementById('stat-hwid');
         const hwidStatus = document.getElementById('hwid-status');
         if (profile && profile.hwid) {
-            if (hwidEl) { hwidEl.textContent = profile.hwid; hwidEl.className = 'stat-value mono'; }
+            if (hwidEl) {
+                hwidEl.setAttribute('data-hwid', profile.hwid);
+                hwidEl.textContent = '••••••••••••••••';
+                hwidEl.className = 'hwid-value masked';
+            }
             if (hwidStatus) { hwidStatus.textContent = 'Bound'; hwidStatus.className = 'hwid-status bound'; }
         } else {
-            if (hwidEl) { hwidEl.textContent = 'Not bound yet'; hwidEl.className = 'stat-value mono status-inactive'; }
+            if (hwidEl) {
+                hwidEl.setAttribute('data-hwid', '');
+                hwidEl.textContent = 'Not bound yet';
+                hwidEl.className = 'hwid-value masked';
+            }
             if (hwidStatus) { hwidStatus.textContent = 'Unbound'; hwidStatus.className = 'hwid-status unbound'; }
         }
         const subEl = document.getElementById('stat-subscription');
