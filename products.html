@@ -6,6 +6,13 @@
     <title>S Executor — Products</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='900' fill='%237c3aed'>S</text></svg>">
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) { e.preventDefault(); return false; }
+            if (e.key === 'F12') { e.preventDefault(); return false; }
+        });
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
 </head>
 <body>
     <div class="bg-animation"></div>
@@ -13,14 +20,13 @@
 
     <div class="page-wrapper" style="justify-content: flex-start; padding-top: 0;">
         <div class="dashboard-wrapper">
-            <!-- HEADER -->
             <div class="dash-header">
                 <a href="products.html" class="dash-logo logo-link">
                     <div class="dash-logo-mark">S</div>
                     <div class="dash-logo-text">S Executor</div>
                 </a>
                 <div class="dash-user">
-                    <a href="dashboard.html" class="btn-ghost" style="text-decoration:none;">Profile</a>
+                    <a href="dashboard.html" class="btn-ghost" style="text-decoration:none;" id="profile-link">Profile</a>
                     <a href="index.html" class="btn-logout" style="text-decoration:none;">Login</a>
                 </div>
             </div>
@@ -31,11 +37,9 @@
             </div>
 
             <div class="products-grid">
-                <!-- PRODUCT 1: S MENU -->
                 <div class="product-card">
                     <div class="product-logo">
-                        <img src="assets/clean-professional-logo-design-1.jpg" alt="S Menu" class="product-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="product-logo-fallback" style="display:none;">S</div>
+                        <img src="assets/smenu-logo.png" alt="S Menu" class="product-logo-img" onerror="this.src='assets/clean-professional-logo-design-1.jpg'; this.onerror=null;">
                     </div>
                     <h2 class="product-name">S Menu</h2>
                     <p class="product-desc">Advanced menu system with powerful features and seamless integration.</p>
@@ -43,7 +47,6 @@
                     <button class="btn btn-primary btn-buy" onclick="handleBuy('S Menu')">Buy</button>
                 </div>
 
-                <!-- PRODUCT 2: S EXECUTOR -->
                 <div class="product-card">
                     <div class="product-logo">
                         <div class="product-logo-fallback">S</div>
@@ -52,6 +55,13 @@
                     <p class="product-desc">High-performance loader and execution environment. Fast, secure and lightweight.</p>
                     <div class="product-badge coming-soon">Coming Soon</div>
                     <button class="btn btn-primary btn-buy" onclick="handleBuy('S Executor')">Buy</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Online Chat</div>
+                <div class="chat-box">
+                    <div class="chat-role">Your role: <strong id="chat-role-products">Guest</strong></div>
                 </div>
             </div>
         </div>
@@ -63,6 +73,14 @@
         function handleBuy(product) {
             toast(product + ' is coming soon. Stay tuned!', 'info');
         }
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = localGetSession && localGetSession();
+            if (session && session.user) {
+                const role = session.user.role || 'Free';
+                document.getElementById('chat-role-products').textContent = role;
+                document.getElementById('profile-link').textContent = session.user.username || 'Profile';
+            }
+        });
     </script>
 </body>
 </html>
