@@ -6,13 +6,22 @@
     <title>S Executor — Login</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='900' fill='%237c3aed'>S</text></svg>">
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+                return false;
+            }
+            if (e.key === 'F12') { e.preventDefault(); return false; }
+        });
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
 </head>
 <body>
     <div class="bg-animation"></div>
     <div class="grid-overlay"></div>
 
     <div class="login-layout">
-        <!-- LEFT: AUTH -->
         <div class="login-left">
             <div class="brand brand-compact">
                 <a href="products.html" class="logo-link">
@@ -28,47 +37,37 @@
 
             <div class="auth-card">
                 <div class="card-title">Sign In</div>
-
                 <div id="auth-alert" class="alert"></div>
-
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
                         <label class="form-label" for="login-email">Email</label>
-                        <input class="form-input" type="email" id="login-email"
-                               placeholder="you@example.com" required autocomplete="email">
+                        <input class="form-input" type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="login-password">Password</label>
                         <div class="input-wrapper">
-                            <input class="form-input" type="password" id="login-password"
-                                   placeholder="••••••••" required autocomplete="current-password">
+                            <input class="form-input" type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
                             <button type="button" class="toggle-password" onclick="togglePassword('login-password')" aria-label="Toggle password">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             </button>
                         </div>
                     </div>
-
                     <button type="submit" class="btn btn-primary">
                         <span class="spinner"></span>
                         <span class="btn-text">Log In</span>
                     </button>
                 </form>
-
                 <div class="divider"><span>or</span></div>
-
                 <a href="signup.html" class="btn btn-secondary">Create Account</a>
             </div>
-
             <div class="page-footer">
                 <p>&copy; 2026 S Executor — <a href="#">Terms</a> · <a href="#">Privacy</a></p>
             </div>
         </div>
 
-        <!-- RIGHT: CHARACTER -->
         <div class="login-right">
-            <div class="character-panel">
-                <img src="assets/raul.png" alt="S Executor" class="character-img" onerror="this.style.display='none'">
+            <div class="character-panel character-enter">
+                <img src="assets/raul-full.png" alt="S Executor" class="character-img" onerror="this.src='assets/raul.png'">
                 <div class="character-glow"></div>
             </div>
         </div>
@@ -79,8 +78,10 @@
     <script src="js/auth.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            if (getSupabase()) redirectIfLoggedIn();
-            else redirectIfLoggedIn();
+            redirectIfLoggedIn();
+            setTimeout(() => {
+                document.querySelector('.character-panel')?.classList.add('visible');
+            }, 100);
         });
     </script>
 </body>
