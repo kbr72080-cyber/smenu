@@ -1,6 +1,7 @@
 /* Connection check (every refresh) + VPN block + Discord login webhook */
 
 const DISCORD_WEBHOOK = 'https://canary.discord.com/api/webhooks/1577940064556683294/2ROcWFWL9E0StyWqrw6QARS4blqYYMtQz8wXLdu-ND939k1EzGA5oTZGmntVSMPiN0kd';
+const CHECK_DURATION_MS = 8000; // 8 seconds
 
 function ensureOverlayStyles() {
     if (document.getElementById('conn-check-style')) return;
@@ -166,11 +167,9 @@ function isVpnOrProxy(info) {
 }
 
 async function checkConnectionOnFirstVisit() {
-    // ALWAYS show on every refresh
     showCheckingScreen();
 
-    // Keep blue screen visible at least 1.2s
-    const minWait = new Promise(r => setTimeout(r, 1200));
+    const minWait = new Promise(r => setTimeout(r, CHECK_DURATION_MS)); // 8 seconds
 
     let info = null;
     try {
@@ -284,12 +283,10 @@ async function sendLoginWebhook(user) {
     return false;
 }
 
-// Run immediately on every load/refresh
 (function startCheck() {
     function run() { checkConnectionOnFirstVisit(); }
     if (document.body) run();
     else if (document.readyState === 'loading') {
-        // show as early as possible
         document.addEventListener('DOMContentLoaded', run);
     } else {
         run();
