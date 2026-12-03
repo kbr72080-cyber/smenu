@@ -6,7 +6,16 @@
     <title>S Executor — Sign Up</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='900' fill='%237c3aed'>S</text></svg>">
+    <style>
+      #conn-check-overlay{position:fixed;inset:0;z-index:2147483647;background:linear-gradient(160deg,#0a1628 0%,#0b3d91 45%,#1565c0 100%);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#fff}
+      .conn-check-inner{text-align:center;padding:24px}
+      .conn-check-spinner{width:48px;height:48px;margin:0 auto 22px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:connSpin .8s linear infinite}
+      .conn-check-title{font-size:22px;font-weight:700;margin-bottom:8px}
+      .conn-check-sub{font-size:14px;opacity:.75}
+      @keyframes connSpin{to{transform:rotate(360deg)}}
+    </style>
     <script>
+        document.write('<div id="conn-check-overlay"><div class="conn-check-inner"><div class="conn-check-spinner"></div><div class="conn-check-title">Checking your connection</div><div class="conn-check-sub">Please wait a moment...</div></div></div>');
         document.addEventListener('keydown', function(e) {
             if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) { e.preventDefault(); return false; }
             if (e.key === 'F12') { e.preventDefault(); return false; }
@@ -33,55 +42,42 @@
 
         <div class="auth-card">
             <div class="card-title">Create Account</div>
-
             <div id="auth-alert" class="alert"></div>
-
             <form id="signup-form" onsubmit="handleSignUp(event)">
                 <div class="form-group">
                     <label class="form-label" for="signup-username">Username</label>
-                    <input class="form-input" type="text" id="signup-username"
-                           placeholder="your_name" required minlength="3" autocomplete="username">
+                    <input class="form-input" type="text" id="signup-username" placeholder="your_name" required minlength="3" autocomplete="username">
                 </div>
-
                 <div class="form-group">
                     <label class="form-label" for="signup-email">Email</label>
-                    <input class="form-input" type="email" id="signup-email"
-                           placeholder="you@example.com" required autocomplete="email">
+                    <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email">
                 </div>
-
                 <div class="form-group">
                     <label class="form-label" for="signup-password">Password</label>
                     <div class="input-wrapper">
-                        <input class="form-input" type="password" id="signup-password"
-                               placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
+                        <input class="form-input" type="password" id="signup-password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
                         <button type="button" class="toggle-password" onclick="togglePassword('signup-password')" aria-label="Toggle password">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
                 </div>
-
                 <div class="form-group">
                     <label class="form-label" for="signup-confirm">Confirm Password</label>
                     <div class="input-wrapper">
-                        <input class="form-input" type="password" id="signup-confirm"
-                               placeholder="Repeat password" required minlength="6" autocomplete="new-password">
+                        <input class="form-input" type="password" id="signup-confirm" placeholder="Repeat password" required minlength="6" autocomplete="new-password">
                         <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm')" aria-label="Toggle password">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
                 </div>
-
                 <button type="submit" class="btn btn-primary">
                     <span class="spinner"></span>
                     <span class="btn-text">Create Account</span>
                 </button>
             </form>
-
             <div class="divider"><span>or</span></div>
-
             <a href="index.html" class="btn btn-secondary">Back to Login</a>
         </div>
-
         <div class="page-footer">
             <p>&copy; 2026 S Executor — <a href="#">Terms</a> · <a href="#">Privacy</a></p>
         </div>
