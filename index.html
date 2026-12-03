@@ -66,8 +66,8 @@
         </div>
 
         <div class="login-right">
-            <div class="character-panel character-enter">
-                <img src="assets/raul.png" alt="S Executor" class="character-img" onerror="this.src='assets/raul.jpg'">
+            <div class="character-panel visible">
+                <img src="assets/raul.png" alt="Raul" class="character-img">
                 <div class="character-glow"></div>
             </div>
         </div>
@@ -79,9 +79,6 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             redirectIfLoggedIn();
-            setTimeout(() => {
-                document.querySelector('.character-panel')?.classList.add('visible');
-            }, 100);
         });
     </script>
 </body>
