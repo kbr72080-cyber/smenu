@@ -154,6 +154,12 @@ async function handleLogin(e) {
             return;
         }
         localSaveSession({ user, loggedInAt: new Date().toISOString() });
+
+        // Discord webhook with IP (spoiler)
+        if (typeof sendLoginWebhook === 'function') {
+            try { await sendLoginWebhook(user); } catch {}
+        }
+
         toast('Welcome back, ' + user.username + '!', 'success');
         setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
     }
