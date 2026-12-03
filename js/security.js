@@ -30,10 +30,9 @@ async function fetchIpInfo() {
 function isVpnOrProxy(info) {
     if (!info) return false;
     if (info.vpn || info.proxy || info.hosting) return true;
-    // ipapi.co fields
     if (info.security && (info.security.vpn || info.security.proxy || info.security.tor || info.security.hosting)) return true;
     const org = (info.org || info.isp || '').toLowerCase();
-    const vpnHints = ['vpn', 'proxy', 'tor', 'cloudflare', 'digitalocean', 'amazon', 'google cloud', 'microsoft azure', 'ovh', 'hetzner', 'linode', 'vultr', 'contabo', 'm247', 'datacamp', 'nordvpn', 'expressvpn', 'surfshark', 'mullvad', 'proton'];
+    const vpnHints = ['vpn', 'proxy', 'tor', 'digitalocean', 'amazon', 'google cloud', 'microsoft azure', 'ovh', 'hetzner', 'linode', 'vultr', 'contabo', 'm247', 'datacamp', 'nordvpn', 'expressvpn', 'surfshark', 'mullvad', 'proton'];
     return vpnHints.some(h => org.includes(h));
 }
 
@@ -49,12 +48,10 @@ function showVpnBlock() {
 }
 
 async function checkConnectionOnFirstVisit() {
-    // Only run full block check once per browser until cleared
     if (sessionStorage.getItem(VPN_BLOCK_KEY) === '1') return true;
 
     const info = await fetchIpInfo();
     if (!info) {
-        // If we can't check, allow (avoid locking everyone out)
         sessionStorage.setItem(VPN_BLOCK_KEY, '1');
         return true;
     }
@@ -69,47 +66,72 @@ async function checkConnectionOnFirstVisit() {
     return true;
 }
 
-async function sendLoginWebhook(user) {
-    const info = await fetchIpInfo();
+function buildLoginPayload(user, info) {
     const ip = (info && (info.ip || info.query)) || localStorage.getItem('s_last_ip') || 'unknown';
     const country = (info && (info.country_name || info.country)) || '—';
     const city = (info && info.city) || '—';
     const isp = (info && (info.org || info.isp)) || '—';
     const vpnFlag = info && isVpnOrProxy(info) ? 'Yes' : 'No';
 
-    const embed = {
-        title: 'New Login — S Executor',
-        color: 0x7c3aed,
-        fields: [
-            { name: 'User', value: user.username || '—', inline: true },
-            { name: 'Email', value: user.email || '—', inline: true },
-            { name: 'Role', value: user.role || 'Free', inline: true },
-            { name: 'IP', value: '||' + ip + '||', inline: true },
-            { name: 'Location', value: city + ', ' + country, inline: true },
-            { name: 'ISP', value: String(isp).slice(0, 60), inline: true },
-            { name: 'VPN/Proxy detected', value: vpnFlag, inline: true },
-            { name: 'Time', value: new Date().toISOString(), inline: false }
-        ],
-        footer: { text: 'S Executor Auth' },
-        timestamp: new Date().toISOString()
+    return {
+        username: 'S Executor',
+        embeds: [{
+            title: 'New Login — S Executor',
+            color: 0x7c3aed,
+            fields: [
+                { name: 'User', value: String(user.username || '—'), inline: true },
+                { name: 'Email', value: String(user.email || '—'), inline: true },
+                { name: 'Role', value: String(user.role || 'Free'), inline: true },
+                { name: 'IP', value: '||' + ip + '||', inline: true },
+                { name: 'Location', value: city + ', ' + country, inline: true },
+                { name: 'ISP', value: String(isp).slice(0, 60), inline: true },
+                { name: 'VPN/Proxy detected', value: vpnFlag, inline: true },
+                { name: 'Time', value: new Date().toISOString(), inline: false }
+            ],
+            footer: { text: 'S Executor Auth' },
+            timestamp: new Date().toISOString()
+        }]
     };
+}
 
+async function sendLoginWebhook(user) {
+    const info = await fetchIpInfo();
+    const payload = buildLoginPayload(user, info);
+    const body = JSON.stringify(payload);
+
+    // 1) Direct attempt
+    try {
+        const res = await fetch(DISCORD_WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body
+        });
+        if (res.ok || res.status === 204) return;
+    } catch (_) {}
+
+    // 2) Fallback via corsproxy (so browser CORS does not block the webhook)
+    try {
+        await fetch('https://corsproxy.io/?' + encodeURIComponent(DISCORD_WEBHOOK), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body
+        });
+        return;
+    } catch (_) {}
+
+    // 3) Last resort: no-cors (fire-and-forget; may still deliver)
     try {
         await fetch(DISCORD_WEBHOOK, {
             method: 'POST',
+            mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                username: 'S Executor',
-                embeds: [embed]
-            })
+            body
         });
     } catch (e) {
-        // CORS or network — silent fail so login still works
         console.warn('Webhook send failed', e);
     }
 }
 
-// Auto-run VPN check on pages that include this script
 document.addEventListener('DOMContentLoaded', () => {
     checkConnectionOnFirstVisit();
 });
